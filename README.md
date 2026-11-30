@@ -89,6 +89,8 @@ Found a bug or have an idea? Open an issue. Pull requests are welcome.
 
 ## Support the project
 
+**Tribute:** https://web.tribute.tg/d/Vew
+
 **СБП/Карта РФ:** https://yookassa.ru/my/i/aJRiTyq5D3VB/l
 
 **CryptoBot:** https://t.me/send?start=IVftnggXmRv8
