@@ -1,0 +1,18 @@
+{
+  "_comment": "Pack t.me/addemoji/TgAndroidIcons. id = custom_emoji_id, emoji = the sticker's own emoji (fallback). Collect more with /emoji <pack>.",
+  "rocket":  {"id": "5909201569898827582", "emoji": "🔔"},
+  "channel": {"id": "5771695636411847302", "emoji": "📢"},
+  "repo":    {"id": "5924720918826848520", "emoji": "📦"},
+  "add":     {"id": "5877219383691972108", "emoji": "➕"},
+  "back":    {"id": "5877629862306385808", "emoji": "◀️"},
+  "help":    {"id": "5879785854284599288", "emoji": "ℹ️"},
+  "ok":      {"id": "5776375003280838798", "emoji": "✅"},
+  "warn":    {"id": "5881702736843511327", "emoji": "⚠️"},
+  "fail":    {"id": "5778527486270770928", "emoji": "❌"},
+  "trash":   {"id": "5879896690210639947", "emoji": "🗑"},
+  "send":    {"id": "5877540355187937244", "emoji": "📤"},
+  "link":    {"id": "5877465816030515018", "emoji": "🔗"},
+  "tag":     {"id": "5854776233950188167", "emoji": "🏷"},
+  "wait":    {"id": "5776213190387961618", "emoji": "🕓"},
+  "home":    {"id": "5967822972931542886", "emoji": "🏠"}
+}

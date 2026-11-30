@@ -1,95 +1,93 @@
-<div align="center" markdown="1">
-<h1>🤖 GitHub Release Monitor Bot</h1>
-<p>A simple, self-hosted Telegram bot to get notifications about new GitHub releases.</p>
-<p>
-<a href="https://github.com/evansvl/repo-update-bot/edit/main/README.md#%EF%B8%8F-one-command-installation--updates">Installation & Updates</a> •
-<a href="https://github.com/evansvl/repo-update-bot/edit/main/README.md#-bot-management">Management</a> •
-<a href="https://github.com/evansvl/repo-update-bot/edit/main/README.md#-contributing--bug-reports">Contributing</a> •
-<a href="https://github.com/evansvl/repo-update-bot/edit/main/README.md#-support-project">Support project</a>
-</p>
+<div align="center">
 
+<img src="avatar.png" width="120" alt="GitPost">
 
-![GitHub License](https://img.shields.io/github/license/evansvl/repo-update-bot)
-![GitHub Issues or Pull Requests](https://img.shields.io/github/issues/evansvl/repo-update-bot)
-![GitHub Stars](https://img.shields.io/github/stars/evansvl/repo-update-bot?style=flat)
+<h1>GitPost</h1>
+
+<p>Telegram bot that posts new GitHub releases to your channels.</p>
+
+<p><a href="https://t.me/gitpostbot"><b>Open @gitpostbot</b></a></p>
+
+![GitHub License](https://img.shields.io/github/license/evansvl/gitpost)
+![GitHub Issues](https://img.shields.io/github/issues/evansvl/gitpost)
+![GitHub Stars](https://img.shields.io/github/stars/evansvl/gitpost?style=flat)
 
 </div>
 
+GitPost watches GitHub repositories and publishes a post to your Telegram channel when one of them ships a release: the version, its name, a short excerpt of the release notes and a button to the release page.
 
-*GitHub Release Monitor Bot* is a lightweight, easy-to-deploy solution that monitors GitHub repositories for new releases and instantly sends notifications to your Telegram channel. Built with aiogram 3 and Docker, it's designed for simple setup and reliable, long-term operation.
+It's free to use: open [@gitpostbot](https://t.me/gitpostbot) and press **Start**.
 
-## 🚀 Key Features
+## How to use it
 
-- **Automated Monitoring:** Set it up once and get timely notifications for any new release.
-- **Admin-Only Access:** The bot only responds to you. All setup and management commands are restricted to the admin's Telegram ID.
-- **Interactive Setup:** No need to edit config files. Just chat with your bot on Telegram to add new repositories to monitor.
-- **Dockerized & Persistent:** Runs in a clean Docker environment, and your configurations are safely stored in a persistent volume.
-- **One-Command Install & Update:** A single, smart script handles both the initial installation and all future updates.
+1. **Connect a channel.** Tap *Connect a channel* and pick one of your channels. Telegram adds the bot there as an admin with the "Post messages" right. You can also add the bot yourself and send the channel's `@username`.
+2. **Sign in with GitHub** (optional). The bot shows a short code; enter it at github.com/login/device. After that you can pick repositories from your own and your starred lists instead of typing them.
+3. **Add repositories.** Tick them in the list, or send `owner/repo` or a GitHub link. Several at once work too, one per line.
 
-## ⚠️ Requirements
+That's it. When a release comes out, the post appears in the channel within a minute or two.
 
-A Linux server (Ubuntu or Debian are recommended).
+- One bot, any number of people: each user manages their own channels (up to 10) and repositories (up to 30 per channel).
+- Every admin of a channel can manage it; the bot checks admin rights on every action.
+- Pre-releases and drafts are skipped. Releases that existed before you added a repository are not reposted.
+- *Post latest release* on a repository's screen publishes the current release right away, handy to see how a post looks.
+- The interface is in English and Russian, picked from your Telegram language.
 
-`sudo` (root) access on the server.
+### What signing in with GitHub gives the bot
 
-`curl or wget` installed on your server (most systems have this by default).
+The bot asks for no scopes, so the token can only read public data: your public repositories and the ones you starred. It has no access to code or private repositories. The token is also used to check releases, which spreads GitHub's request limit across the people using the bot. You can sign out in the bot or revoke access at GitHub → Settings → Applications.
 
-## 🛠️ One-Command Installation & Updates
+## Self-hosting
 
-This script automates everything: it installs dependencies like Docker, clones the repository, asks for your secrets (only on the first run), and launches the bot.
+You can run your own copy. You'll need a Linux server with Docker.
 
-**The same command works for both initial installation and for updating the bot later!**
+**1. Create the bot and (optionally) a GitHub OAuth App**
 
-**1. Connect to your server via SSH.**
+- Get a bot token from [@BotFather](https://t.me/BotFather).
+- For GitHub sign-in, create an OAuth App at github.com/settings/applications/new, tick **Enable Device Flow** and leave **Expire user access tokens** off. Only the Client ID is used; the bot doesn't need the client secret.
 
-**2. Execute this command:**
-
-```bash
-curl -sSL https://raw.githubusercontent.com/evansvl/repo-update-bot/main/install.sh | sudo bash
-```
-
-**3. Follow the on-screen instructions:**
-
-- **First Run:** The script will detect that this is a new installation. It will ask you for your **Telegram Bot Token** and your numeric **Admin User ID**.
-- **Updating:** If you run the script again in the future, it will detect the existing setup, skip the questions, pull the latest code from GitHub, and restart the bot with the new version.
-
-## ⚙️ Initial Bot Setup
-
-Once the installer finishes, your bot is running. Now you just need to tell it what to monitor.
-
-1. **Find your bot on Telegram** and send the `/start` command. Since you are the admin, it will respond.
-2. **Provide the Repository:** The bot will ask for the GitHub repository you want to monitor. Send it in the format `owner/repository` (e.g., `evansvl/vless-shopbot`).
-3. **Add Bot to Channel:** Add your bot to the Telegram channel where you want to receive notifications. You must make it an Administrator with the permission to "Post messages".
-4. **Provide Channel Info:** Send the bot your channel's username (e.g., @yourchannel) or a public link.
-5. **Done!** The bot will confirm the setup and will begin checking for new releases. Repeat these steps to monitor more repositories.
-
-## 💡 Bot Management
-
-All management commands must be run from the project directory (~/repo-update-bot) on your server.
-
-**View live logs (useful for troubleshooting):**
+**2. Install**
 
 ```bash
-sudo docker-compose logs -f
+curl -sSL https://raw.githubusercontent.com/evansvl/gitpost/main/install.sh | sudo bash
 ```
 
-**Stop the bot:**
+The script installs Docker if needed, clones the repository, asks for the bot token, your Telegram ID (optional, enables `/stats` and `/emoji`) and the GitHub Client ID, then starts the bot. Run the same command again to update.
+
+Or by hand:
 
 ```bash
-sudo docker-compose down
+git clone https://github.com/evansvl/gitpost.git && cd gitpost
+cp .env.example .env   # fill in TELEGRAM_BOT_TOKEN, GITHUB_CLIENT_ID, ADMIN_ID
+docker compose up -d --build
 ```
 
-**Start the bot after it has been stopped:**
+**Settings** (`.env`):
+
+| Variable | Required | Meaning |
+|---|---|---|
+| `TELEGRAM_BOT_TOKEN` | yes | Bot token from @BotFather |
+| `GITHUB_CLIENT_ID` | no | OAuth App Client ID; enables GitHub sign-in. Without it the bot checks GitHub anonymously, 60 requests per hour |
+| `ADMIN_ID` | no | Your Telegram ID; enables `/stats` and `/emoji` |
+| `CHECK_INTERVAL` | no | Seconds between checks, default 60 |
+| `MAX_CHANNELS_PER_USER`, `MAX_REPOS_PER_CHANNEL` | no | Limits, default 10 and 30 |
+| `EMOJI_CONFIG` | no | Path to a custom emoji JSON, see below |
+
+Data lives in the `repo-update-bot_data` Docker volume (SQLite). Logs: `docker compose logs -f`.
+
+**Premium emoji.** Messages and buttons in the private chat use custom emoji from [TgAndroidIcons](https://t.me/addemoji/TgAndroidIcons) (`src/bot/emoji.json`). Telegram shows them only if the bot's owner has Telegram Premium; otherwise the bot falls back to regular emoji by itself. Channel posts always use regular emoji, since Telegram allows custom emoji there only for bots with Fragment usernames. To use another pack, send your bot `/emoji <pack name>` from the `ADMIN_ID` account and put the IDs into `emoji.json`.
+
+**Development**
 
 ```bash
-sudo docker-compose up -d
+pip install -e '.[dev]'
+pytest
 ```
 
-## 🙌 Contributing & Bug Reports
+## Contributing
 
-If you find a bug or have a feature request, please open an Issue. Pull Requests are also welcome!
+Found a bug or have an idea? Open an issue. Pull requests are welcome.
 
-## 💎 Support project
+## Support the project
 
 **СБП/Карта РФ:** https://yookassa.ru/my/i/aJRiTyq5D3VB/l
 
