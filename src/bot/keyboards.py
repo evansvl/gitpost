@@ -20,6 +20,9 @@ from .texts import plain
 
 Style = Literal["primary", "success", "danger"] | None
 
+# Direct Mini App link: Telegram opens Tribute's donation page inside the app.
+SUPPORT_URL = "https://t.me/tribute/app?startapp=dVew"
+
 
 class Nav(CallbackData, prefix="nav"):
     to: str  # home | help | connect | gh | gh_login | gh_cancel | gh_logout
@@ -69,6 +72,7 @@ def home(lang: str, channels: list[Channel], gh_login: str | None = None,
     elif gh_enabled:
         rows.append([button(plain(lang, "btn_gh_login"), "link", callback_data=Nav(to="gh_login").pack())])
     rows.append([button(plain(lang, "btn_help"), "help", callback_data=Nav(to="help").pack())])
+    rows.append([button(plain(lang, "btn_support"), "support", url=SUPPORT_URL)])
     return InlineKeyboardMarkup(inline_keyboard=rows)
 
 

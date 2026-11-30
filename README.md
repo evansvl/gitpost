@@ -89,12 +89,4 @@ Found a bug or have an idea? Open an issue. Pull requests are welcome.
 
 ## Support the project
 
-**Tribute:** https://web.tribute.tg/d/Vew
-
-**СБП/Карта РФ:** https://yookassa.ru/my/i/aJRiTyq5D3VB/l
-
-**CryptoBot:** https://t.me/send?start=IVftnggXmRv8
-
-**TON:** `UQAtdMEig3Wl_D3FNx4RU3RhxnoJI3IizGxrrNj3O8Q-fDpK`
-
-**USDT (TRC20):** `TBW9TFUh93U1G5eTT1VTsZw51L669khCiz`
+[Support GitPost on Tribute](https://t.me/tribute/app?startapp=dVew)

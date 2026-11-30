@@ -104,3 +104,9 @@ def test_picker_pages_and_marks_selection():
     assert rows[1][0].text.endswith("o/r9") and rows[1][0].text != "o/r9"  # selected mark
     assert rows[8][1].text == "2/3"
     assert rows[9][0].style == "success" and "(1)" in rows[9][0].text
+
+
+def test_home_has_support_button():
+    for lang in TEXTS:
+        last = kb.home(lang, []).inline_keyboard[-1][0]
+        assert last.url == kb.SUPPORT_URL and last.style is None

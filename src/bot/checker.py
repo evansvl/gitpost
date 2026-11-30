@@ -87,9 +87,9 @@ class Checker:
         token = await self.db.repo_token(repo_id)
         if token and self.gh.usable(token):
             return token
-        pooled = await self.db.any_token()
-        if pooled and self.gh.usable(pooled, POOL_RESERVE):
-            return pooled
+        for pooled in await self.db.pool_tokens():
+            if self.gh.usable(pooled, POOL_RESERVE):
+                return pooled
         return None
 
     async def _check(self, repo: Repo) -> None:

@@ -33,6 +33,7 @@ FALLBACK: dict[str, str] = {
     "tag": "🏷",
     "wait": "⏳",
     "home": "🏠",
+    "support": "❤️",
 }
 
 _ids: dict[str, str] = {}

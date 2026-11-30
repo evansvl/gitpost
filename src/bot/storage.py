@@ -291,13 +291,16 @@ class Storage:
         await self.db.execute("UPDATE github_accounts SET invalid=1 WHERE token=?", (token,))
         await self.db.commit()
 
-    async def any_token(self) -> str | None:
-        """A random valid token of any signed-in user."""
+    async def pool_tokens(self, limit: int = 20) -> list[str]:
+        """Valid tokens of signed-in users, in random order."""
         async with self.db.execute(
-            "SELECT token FROM github_accounts WHERE invalid=0 ORDER BY random() LIMIT 1"
+            "SELECT token FROM github_accounts WHERE invalid=0 ORDER BY random() LIMIT ?", (limit,)
         ) as cur:
-            row = await cur.fetchone()
-        return row[0] if row else None
+            return [r[0] for r in await cur.fetchall()]
+
+    async def any_token(self) -> str | None:
+        tokens = await self.pool_tokens(1)
+        return tokens[0] if tokens else None
 
     async def repo_token(self, repo_id: int) -> str | None:
         """A token of someone who manages a channel following this repo."""
